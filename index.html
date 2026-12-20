@@ -1624,7 +1624,9 @@ window.addEventListener('load', updateControlBarHeight);
             const messagesDiv = document.getElementById('chat-messages');
             
             try {
-                const response = await fetch(`${GOOGLE_SCRIPT_URL}?action=chat_history&username=${encodeURIComponent(currentUser)}&password=${encodeURIComponent(currentPassword)}`);
+                const response = await 
+                /*    
+                fetch(`${GOOGLE_SCRIPT_URL}?action=chat_history&username=${encodeURIComponent(currentUser)}&password=${encodeURIComponent(currentPassword)}`);
                 const result = await response.json();
 
                 if (result.status === 'success' && Array.isArray(result.data)) {
@@ -1635,7 +1637,8 @@ window.addEventListener('load', updateControlBarHeight);
                     const lastIncoming = latestMessages.slice().reverse().find(msg => 
                         (msg.sender || 'System').toLowerCase() !== currentUser.toLowerCase()
                     );
-                    
+                    */
+                
                     let newLatestIncomingContent = lastIncoming ? (lastIncoming.message || '') : '';
                     
                     // --- Notification Detection Logic (Always runs) ---

@@ -1687,6 +1687,23 @@ window.addEventListener('load', updateControlBarHeight);
             }
         }
         */
+            window.addEventListener('load', function() {
+    setTimeout(function() {
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "cors",
+            body: JSON.stringify({action:"checklogin"})
+        })
+        .then(res=>res.json())
+        .then(data=>{
+            // PUT YOUR ORIGINAL LOGIN/DATABASE CODE HERE
+        })
+        .catch(err=>{
+            console.log("Database attempt failed safely:", err);
+        });
+    }, 1000);
+});
+
 
         async function sendChatMessage() {
             const input = document.getElementById('chat-input');

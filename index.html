@@ -2495,12 +2495,10 @@ window.addEventListener('load', updateControlBarHeight);
                 }
             })
             
-            .catch(err => {
-                console.error(err);
-           
-                alert("Error saving to cloud. Check console.");
-                saveBtn.textContent = "❌ Error";
-            });
+           .catch(error => {
+    console.log("Database connection failed:", error);
+});
+
         }
 
         // *** UPDATED LOAD: UNPACKS EVERYTHING ***
